@@ -11,6 +11,8 @@ public class MovimientoJugador : MonoBehaviour
     public LayerMask capaSuelo;
     public int vidaMax;
 
+    public Nivel derrota;
+
     Vector3 movimiento;
     Rigidbody2D cuerpo;
     Animator anim;
@@ -163,9 +165,9 @@ public class MovimientoJugador : MonoBehaviour
     }
 
     // al morir lo llama el evento de animación "Desaparecer" al final de Muere.
-    // Se podría hacer una pantalla de derrota¿?
     public void Desaparecer()
     {
-        Destroy(gameObject);
+        if (derrota != null) derrota.Activar(this);
+        else Destroy(gameObject);
     }
 }
