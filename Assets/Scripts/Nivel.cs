@@ -4,9 +4,10 @@ using UnityEngine;
 
 public class Nivel : MonoBehaviour
 {
-    public Transform destinoJugador;      // InicioNivel2, o un punto en PantallaVictoria
+    public Transform destinoJugador;      // InicioNivel2. En la meta de victoria se deja vacio
     public bool congelarJugador = false;  // true en victoria/derrota: el jugador ya no se mueve
-    public GameObject fondoQuitar;         //aqui va el primer fondo
+    public GameObject fondoQuitar;        // el fondo que se desactiva
+    public GameObject fondoPoner;         // el fondo que se activa (en la meta 2 el de victoria)
 
     bool usada;
 
@@ -18,17 +19,23 @@ public class Nivel : MonoBehaviour
 
     public void Activar(MovimientoJugador jugador)
     {
+        Debug.Log("Meta tocada: " + gameObject.name);
         if (usada) return;
         usada = true;
 
-        // 1. Llevar al jugador
         Rigidbody2D rb = jugador.GetComponent<Rigidbody2D>();
         if (rb != null) rb.velocity = Vector2.zero;
-        jugador.transform.position = new Vector3(
-            destinoJugador.position.x, destinoJugador.position.y, jugador.transform.position.z);
 
-        //Quitamos el fondo del primer lvl
+        // 1. Llevar al jugador (solo si hay destino)
+        if (destinoJugador != null)
+        {
+            jugador.transform.position = new Vector3(
+                destinoJugador.position.x, destinoJugador.position.y, jugador.transform.position.z);
+        }
+
+        // 2. Cambiar de fondo
         if (fondoQuitar != null) fondoQuitar.SetActive(false);
+        if (fondoPoner != null) fondoPoner.SetActive(true);
 
         // 3. En victoria/derrota, dejar al jugador quieto
         if (congelarJugador)

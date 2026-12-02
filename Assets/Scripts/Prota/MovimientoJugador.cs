@@ -12,13 +12,13 @@ public class MovimientoJugador : MonoBehaviour
     public int vidaMax;
     public int danno = 1;
 
-    public Nivel derrota;
+    public GameObject fondoDerrota;
 
     Vector3 movimiento;
     Rigidbody2D cuerpo;
     Animator anim;
     bool saltando;
-    int vidaRestante;
+    public int vidaRestante;
     Vector2 knockBack;
     bool muerto;
     Vector3 posInicial;
@@ -219,7 +219,15 @@ public class MovimientoJugador : MonoBehaviour
     // al morir lo llama el evento de animación "Desaparecer" al final de Muere.
     public void Desaparecer()
     {
-        if (derrota != null) derrota.Activar(this);
-        else Destroy(gameObject);
+        // congela
+        cuerpo.velocity = Vector2.zero;
+        cuerpo.simulated = false;
+        this.enabled = false;
+
+        // activa el fondo de derrota
+        if (fondoDerrota != null)
+        {
+            fondoDerrota.SetActive(true);
+        }
     }
 }
