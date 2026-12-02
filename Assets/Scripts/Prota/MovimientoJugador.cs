@@ -10,6 +10,7 @@ public class MovimientoJugador : MonoBehaviour
     public Vector2 tamanoCajaSuelo;
     public LayerMask capaSuelo;
     public int vidaMax;
+    public int danno = 1;
 
     public Nivel derrota;
 
@@ -164,6 +165,22 @@ public class MovimientoJugador : MonoBehaviour
             anim.SetBool("Moviendo", false);
             anim.SetTrigger("Muerte");
         }
+    }
+
+    // el cofre le sube el danno al jugador
+    public void MasDanno(int cuanto)
+    {
+        danno += cuanto;
+        Debug.Log("Danno del jugador: " + danno);
+    }
+
+    // el cofre de vida le rellena toda la vida
+    public void CurarTodo()
+    {
+        if (muerto) return;
+
+        vidaRestante = vidaMax;
+        Debug.Log("Vida recuperada: " + vidaRestante);
     }
 
     // cae al vacio, pierde vida y vuelve al punto que le pasa la zona
