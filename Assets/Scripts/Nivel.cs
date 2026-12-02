@@ -6,6 +6,7 @@ public class Nivel : MonoBehaviour
 {
     public Transform destinoJugador;      // InicioNivel2, o un punto en PantallaVictoria
     public bool congelarJugador = false;  // true en victoria/derrota: el jugador ya no se mueve
+    public GameObject fondoQuitar;         //aqui va el primer fondo
 
     bool usada;
 
@@ -25,6 +26,9 @@ public class Nivel : MonoBehaviour
         if (rb != null) rb.velocity = Vector2.zero;
         jugador.transform.position = new Vector3(
             destinoJugador.position.x, destinoJugador.position.y, jugador.transform.position.z);
+
+        //Quitamos el fondo del primer lvl
+        if (fondoQuitar != null) fondoQuitar.SetActive(false);
 
         // 3. En victoria/derrota, dejar al jugador quieto
         if (congelarJugador)

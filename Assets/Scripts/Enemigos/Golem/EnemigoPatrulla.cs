@@ -125,6 +125,7 @@ public class EnemigoPatrulla : MonoBehaviour, IGolpeable
     // evento de animacion en el frame del golpe de Ataca
     public void Golpear()
     {
+        Debug.Log("Golpear, aGolpear = " + aGolpear);
         if (muerto) return;
         if (aGolpear != null)
         {

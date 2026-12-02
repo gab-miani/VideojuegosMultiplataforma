@@ -4,15 +4,16 @@ using UnityEngine;
 
 public class Caida : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
+    public Transform puntoReaparicion;   // si se deja vacio vuelve 
+    public int danno = 1;
+
+    void OnTriggerEnter2D(Collider2D collision)
     {
-        
+        MovimientoJugador jugador = collision.GetComponentInParent<MovimientoJugador>();
+        if (jugador != null)
+        {
+            jugador.CaeAlVacio(danno, puntoReaparicion);
+        }
     }
 }

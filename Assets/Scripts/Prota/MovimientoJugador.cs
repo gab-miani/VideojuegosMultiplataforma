@@ -20,12 +20,14 @@ public class MovimientoJugador : MonoBehaviour
     int vidaRestante;
     Vector2 knockBack;
     bool muerto;
+    Vector3 posInicial;
 
     void Start()
     {
         movimiento = new Vector3();
         knockBack = Vector2.zero;
         vidaRestante = vidaMax;
+        posInicial = transform.position;
         cuerpo = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
     }
@@ -161,6 +163,39 @@ public class MovimientoJugador : MonoBehaviour
             movimiento = Vector3.zero;
             anim.SetBool("Moviendo", false);
             anim.SetTrigger("Muerte");
+        }
+    }
+
+    // cae al vacio, pierde vida y vuelve al punto que le pasa la zona
+    public void CaeAlVacio(int cuanto, Transform punto)
+    {
+        if (muerto) return;
+
+        vidaRestante -= cuanto;
+        Debug.Log("Te caiste!! Vida restante: " + vidaRestante);
+
+        if (vidaRestante <= 0)
+        {
+            muerto = true;
+            movimiento = Vector3.zero;
+            anim.SetBool("Moviendo", false);
+            anim.SetTrigger("Muerte");
+        }
+        else
+        {
+            // si la zona no tiene punto vuelve al inicio
+            Vector3 destino = posInicial;
+            if (punto != null)
+            {
+                destino = punto.position;
+            }
+
+            cuerpo.velocity = Vector2.zero;
+            transform.position = destino;
+
+            // coloca la camara en el destino para que no recorra todo el nivel
+            Camera cam = Camera.main;
+            cam.transform.position = new Vector3(destino.x, cam.transform.position.y, cam.transform.position.z);
         }
     }
 

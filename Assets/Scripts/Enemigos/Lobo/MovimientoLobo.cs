@@ -11,6 +11,7 @@ public class MovimientoLobo : MonoBehaviour, IGolpeable
 
     Animator anim;
     SpriteRenderer sprite;
+    Transform jugador;
     GameObject aGolpear;
     int vida;
     int direccion;
@@ -22,12 +23,19 @@ public class MovimientoLobo : MonoBehaviour, IGolpeable
         sprite = GetComponent<SpriteRenderer>();
         vida = vidaMax;
         direccion = -1;
+
+        MovimientoJugador mj = FindObjectOfType<MovimientoJugador>();
+        if (mj != null)
+        {
+            jugador = mj.transform;
+        }
     }
 
     void Update()
     {
         if (muerto) return;
 
+        MirarAlJugador();
         Girar();
 
         if (DetectarJugador())
@@ -40,16 +48,30 @@ public class MovimientoLobo : MonoBehaviour, IGolpeable
         }
     }
 
+    void MirarAlJugador()
+    {
+        if (jugador == null) return;
+
+        if (jugador.position.x > transform.position.x)
+        {
+            direccion = 1;
+        }
+        else
+        {
+            direccion = -1;
+        }
+    }
+
     // Girar el sprite según la dirección
     void Girar()
     {
         if (direccion >= 0)
         {
-            sprite.flipX = false;
+            sprite.flipX = true;
         }
         else
         {
-            sprite.flipX = true;
+            sprite.flipX = false;
         }
     }
 
@@ -75,6 +97,8 @@ public class MovimientoLobo : MonoBehaviour, IGolpeable
     // ATACAR: lo llama el evento de animación "Golpear" en el mordisco
     public void Golpear()
     {
+        Debug.Log("Golpear, aGolpear = " + aGolpear);
+        if (muerto) return;
         if (aGolpear != null)
         {
             aGolpear.GetComponent<MovimientoJugador>().RecibeDanno(1, transform.position);
@@ -82,11 +106,11 @@ public class MovimientoLobo : MonoBehaviour, IGolpeable
     }
 
     // RECIBIR DAÑO: lo llama el ataque del jugador
-    public void RecibeGolpe(int danno )
+    public void RecibeGolpe(int danno)
     {
         if (muerto) return;
 
-        vida -= danno + 2; //para que le haga más daño el prota
+        vida -= danno;
         if (vida <= 0)
         {
             muerto = true;
